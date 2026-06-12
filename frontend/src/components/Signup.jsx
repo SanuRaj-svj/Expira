@@ -47,12 +47,18 @@ function Signup() {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="login-header">
-          <p className="eyebrow">Create your account</p>
-          <h1>Sign Up for Expira</h1>
-          <p>Build your inventory authentication profile and start managing expiration-aware stock.</p>
+    <div className="auth-container">
+      <button className="back-button" onClick={() => navigate("/")}>
+        ← Back
+      </button>
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="auth-logo">
+            <span className="logo-icon">🌿</span>
+            <span>Expira</span>
+          </div>
+          <h1>Join the Movement</h1>
+          <p>Create your account and start your mindful living journey today.</p>
         </div>
 
         <form onSubmit={handleSubmit}>
@@ -77,11 +83,11 @@ function Signup() {
 
           {message && <p className="form-message">{message}</p>}
 
-          <button type="submit">Sign Up</button>
+          <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>Sign Up</button>
         </form>
 
         <p className="auth-switch">
-          Already have an account? <span onClick={() => navigate("/login")}>Log in</span>
+          Already have an account? <span onClick={() => navigate("/login")}>Sign in</span>
         </p>
       </div>
     </div>

@@ -10,22 +10,38 @@ const BOXES = [
 
 function getLightBehavior(status, elapsedTime) {
   if (status === "expired") {
-    const flashing = Math.sin(elapsedTime * 10) > 0 ? 2.8 : 0.35;
-    return { intensity: flashing, scale: flashing > 1 ? 1.22 : 1.02 };
+    // Very fast blink - intense strobe effect
+    const cycle = (elapsedTime * 8) % 1;
+    const isOn = cycle < 0.5;
+    return { 
+      intensity: isOn ? 3.2 : 0.2, 
+      scale: isOn ? 1.25 : 0.95 
+    };
   }
 
   if (status === "critical") {
-    const pulse = 1.4 + Math.sin(elapsedTime * 4.5) * 0.55;
-    return { intensity: pulse, scale: 1.08 + Math.sin(elapsedTime * 4.5) * 0.08 };
+    // Fast blink - rapid on/off
+    const cycle = (elapsedTime * 5) % 1;
+    const isOn = cycle < 0.5;
+    return { 
+      intensity: isOn ? 2.2 : 0.3, 
+      scale: isOn ? 1.15 : 1.0 
+    };
   }
 
   if (status === "warning") {
-    const glow = 0.85 + Math.sin(elapsedTime * 2) * 0.2;
-    return { intensity: glow, scale: 1.05 };
+    // Medium blink - visible on/off
+    const cycle = (elapsedTime * 2.5) % 1;
+    const isOn = cycle < 0.6;
+    return { 
+      intensity: isOn ? 1.4 : 0.4, 
+      scale: isOn ? 1.1 : 1.02 
+    };
   }
 
   if (status === "safe") {
-    return { intensity: 0.9, scale: 1.08 };
+    // Steady gentle glow - no blinking
+    return { intensity: 0.85, scale: 1.08 };
   }
 
   const idlePulse = 0.4 + Math.sin(elapsedTime * 2) * 0.2;

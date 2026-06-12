@@ -43,12 +43,18 @@ function Login() {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="login-header">
-          <p className="eyebrow">Inventory AI</p>
-          <h1>Smart Expiry Reminder</h1>
-          <p>Sign in to manage product stock, monitor expiry alerts, and scan items instantly.</p>
+    <div className="auth-container">
+      <button className="back-button" onClick={() => navigate("/")}>
+        ← Back
+      </button>
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="auth-logo">
+            <span className="logo-icon">🌿</span>
+            <span>Expira</span>
+          </div>
+          <h1>Welcome Back</h1>
+          <p>Sign in to continue managing your mindful lifestyle.</p>
         </div>
 
         <form onSubmit={handleLogin}>
@@ -72,7 +78,7 @@ function Login() {
         </form>
 
         <p className="auth-switch">
-          Don't have an account? <span onClick={() => navigate("/signup")}>Sign up</span>
+          Don't have an account? <span onClick={() => navigate("/signup")}>Create one</span>
         </p>
       </div>
     </div>

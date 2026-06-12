@@ -46,6 +46,7 @@ router.post("/:productId/complete", async (req, res) => {
       completedAt: result.completedAt,
       pointsAwarded: pointsResult.pointsAwarded,
       totalPoints: pointsResult.totalPoints,
+      level: pointsResult.level,
     });
   } catch (error) {
     console.error(error);

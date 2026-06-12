@@ -10,7 +10,7 @@ import pointRoutes from "./routes/pointRoutes.js";
 import ecoScoreRoutes from "./routes/ecoScoreRoutes.js";
 import { startExpiryReminderCron } from "./cron/expiryReminderCron.js";
 
-dotenv.config();
+dotenv.config({ path: "./.env" });
 
 const app = express();
 const PORT = process.env.PORT || 4000;

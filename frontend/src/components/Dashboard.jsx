@@ -4,6 +4,7 @@ import ThreeScene from "./ThreeSceneNew";
 import ProductList from "./ProductList";
 import ProductScanner from "./ProductScanner";
 import CriticalAlertBanner from "./CriticalAlertBanner";
+import GamificationPanel from "./GamificationPanel";
 import { useExpiryAlerts } from "../hooks/useExpiryAlerts";
 import { API_BASE_URL, authHeaders, clearAuthSession, handleUnauthorized } from "../config/api";
 import { calculateDaysLeft, formatExpiryDate, getProductStatus, getStatusLabel } from "../utils/expiryUtils";
@@ -172,6 +173,8 @@ function Dashboard() {
         <ProductList onProductSelect={setSelectedProduct} selectedProduct={selectedProduct} />
         <ProductScanner />
       </div>
+
+      <GamificationPanel />
     </div>
   );
 }
